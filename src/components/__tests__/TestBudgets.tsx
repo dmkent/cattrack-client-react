@@ -258,7 +258,7 @@ describe("Budgets", () => {
     });
 
     expect(postedBody).toMatchObject({
-      amount: "250.5",
+      amount: "250.50",
       categories: ["http://localhost:8000/api/categories/12/"],
     });
   });
@@ -294,7 +294,7 @@ describe("Budgets", () => {
     await waitFor(() => {
       expect(putId).toBe("1");
     });
-    expect(putBody).toMatchObject({ amount: "600" });
+    expect(putBody).toMatchObject({ amount: "600.00" });
   });
 
   test("deletes a budget after confirmation", async () => {
