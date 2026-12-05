@@ -3100,10 +3100,10 @@ picomatch@>=2.3.2, picomatch@^4.0.3, picomatch@^4.0.4, picomatch@^4.0.7:
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-4.0.4.tgz#fd6f5e00a143086e074dffe4c924b8fb293b0589"
   integrity sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==
 
-plotly.js-basic-dist@^4.3.0:
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/plotly.js-basic-dist/-/plotly.js-basic-dist-4.3.0.tgz#44890d60e0bff2c9140b3e5ab62f5d9737da4151"
-  integrity sha512-SfDn/cxfl4qcBhrKuNFNc3vIFbiiNk5Su/DktJUneBesubeeDxy0/kYDON4kxUY6rg8DZAd9658id9zvwVkv2w==
+plotly.js-basic-dist@^4.3.1:
+  version "4.3.1"
+  resolved "https://registry.yarnpkg.com/plotly.js-basic-dist/-/plotly.js-basic-dist-4.3.1.tgz#a1bdb29d5142f6a46a0379ef13e896bdf9e54f00"
+  integrity sha512-YRPpME/YLztTGjdjyzvTeqyP3uYbDfasZXap5rwaXXEBgdGD9SBhXavrrLNKZDpdgYIEjrNpsImMaRAdQ7Hy7A==
 
 possible-typed-array-names@^1.0.0:
   version "1.1.0"
