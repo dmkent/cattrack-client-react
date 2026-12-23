@@ -15,6 +15,7 @@ cattrack-client-react — React-based client for the cattrack app. Built with Ty
 - `yarn dev` — Start dev server (port 8080)
 - `yarn build` — Production build (output: dist/)
 - `yarn lint` — Run ESLint
+- `yarn typecheck` — Type-check with `tsc` (Vite and Vitest do not type-check)
 - `yarn test` — Run tests (Vitest)
 - `yarn test:watch` — Run tests in watch mode
 - `yarn test:coverage` — Run tests with coverage
