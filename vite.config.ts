@@ -74,13 +74,13 @@ export default defineConfig(({ mode }) => {
         provider: "v8",
         reporter: ["text", "json", "html"],
         exclude: [
-          "node_modules/",
-          "src/config/",
+          "node_modules/**",
+          "src/config/**",
           "src/root.jsx",
           "**/*.d.ts",
-          "utils/",
-          "coverage/",
-          "dist/",
+          "utils/**",
+          "coverage/**",
+          "dist/**",
         ],
       },
       environmentOptions: {
