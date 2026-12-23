@@ -76,7 +76,7 @@ export default defineConfig(({ mode }) => {
         exclude: [
           "node_modules/**",
           "src/config/**",
-          "src/root.jsx",
+          "src/root.tsx",
           "**/*.d.ts",
           "utils/**",
           "coverage/**",

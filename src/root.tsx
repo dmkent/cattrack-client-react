@@ -15,7 +15,7 @@ import "./styles/local.css";
 // React query client
 const queryClient = new QueryClient();
 
-const container = document.getElementById("root");
+const container = document.getElementById("root")!;
 const root = createRoot(container);
 
 root.render(

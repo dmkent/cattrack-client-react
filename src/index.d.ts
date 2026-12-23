@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 interface CONFIG {
   API_URI: string;
   VERSION: string;
