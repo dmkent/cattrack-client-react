@@ -1,12 +1,5 @@
 /// <reference types="vite/client" />
 
-interface CONFIG {
-  API_URI: string;
-  VERSION: string;
-  BASENAME: string;
-}
-
-declare module "ctrack_config" {
-  const CONFIG: CONFIG;
-  export default CONFIG;
-}
+// Replaced at build time by `define` in vite.config.ts
+declare const VERSION: string;
+declare const BASENAME: string;
