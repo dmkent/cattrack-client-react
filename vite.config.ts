@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
       alias: {
         ctrack_config: path.resolve(
           __dirname,
-          `src/config/config.${isDev ? "dev" : "prod"}.js`,
+          `src/config/config.${isDev ? "dev" : "prod"}.ts`,
         ),
       },
     },
@@ -68,7 +68,7 @@ export default defineConfig(({ mode }) => {
         "**/*.{test,spec}.{js,jsx,ts,tsx}",
       ],
       alias: {
-        ctrack_config: path.resolve(__dirname, "src/config/config.jest.js"),
+        ctrack_config: path.resolve(__dirname, "src/config/config.jest.ts"),
       },
       coverage: {
         provider: "v8",

@@ -8,13 +8,6 @@ export default tseslint.config(
   tseslint.configs.recommended,
   reactPlugin.configs.flat["jsx-runtime"],
   {
-    // Replaced at build time by `define` in vite.config.ts
-    files: ["src/config/*.js"],
-    languageOptions: {
-      globals: { VERSION: "readonly", BASENAME: "readonly" },
-    },
-  },
-  {
     // Vitest setup file: runs in Node with a jsdom environment
     files: ["utils/*.js"],
     languageOptions: {

@@ -50,7 +50,7 @@ cattrack-client-react — React-based client for the cattrack app. Built with Ty
 
 ## Config Aliases
 
-- `ctrack_config` resolves to `src/config/config.dev.js` (dev), `src/config/config.prod.js` (build), or `src/config/config.jest.js` (test)
+- `ctrack_config` resolves to `src/config/config.dev.ts` (dev), `src/config/config.prod.ts` (build), or `src/config/config.jest.ts` (test)
 
 ## Coding Conventions
 
