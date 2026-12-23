@@ -1,10 +1,6 @@
-import {
-  faCheck,
-  faXmark,
-  faMinus,
-} from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faXmark, faMinus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { JSX, useState, useEffect, useRef, useCallback } from "react";
 import {
   Alert,
   Badge,
@@ -15,7 +11,10 @@ import {
 } from "react-bootstrap";
 import { FormattedDate, FormattedNumber } from "react-intl";
 
-import { RecategorisePreviewItem, RecategoriseUpdate } from "../data/Recategorise";
+import {
+  RecategorisePreviewItem,
+  RecategoriseUpdate,
+} from "../data/Recategorise";
 import {
   useCategorisorModels,
   useRecategorisePreview,
@@ -46,7 +45,12 @@ export function Recategorise(): JSX.Element | null {
   const rowRefs = useRef<(HTMLTableRowElement | null)[]>([]);
   const { data: models, isLoading: modelsLoading } = useCategorisorModels();
   const { data: previewData, isLoading: previewLoading } =
-    useRecategorisePreview(previewModelId, previewFromDate, previewToDate, page);
+    useRecategorisePreview(
+      previewModelId,
+      previewFromDate,
+      previewToDate,
+      page,
+    );
   const { applyRecategorise } = useApplyRecategorise();
 
   const results = previewData?.results ?? [];
@@ -54,31 +58,29 @@ export function Recategorise(): JSX.Element | null {
   const numPages = Math.ceil(totalCount / PAGE_SIZE);
 
   const getDecision = useCallback(
-    (transactionId: number): Decision | undefined => decisions.get(transactionId),
+    (transactionId: number): Decision | undefined =>
+      decisions.get(transactionId),
     [decisions],
   );
 
-  const toggleDecision = useCallback(
-    (item: RecategorisePreviewItem) => {
-      setDecisions((prev) => {
-        const next = new Map(prev);
-        const current = next.get(item.transaction.id);
-        if (current === undefined || !current.accepted) {
-          next.set(item.transaction.id, {
-            accepted: true,
-            categoryId: item.suggested_category.id,
-          });
-        } else {
-          next.set(item.transaction.id, {
-            accepted: false,
-            categoryId: item.suggested_category.id,
-          });
-        }
-        return next;
-      });
-    },
-    [],
-  );
+  const toggleDecision = useCallback((item: RecategorisePreviewItem) => {
+    setDecisions((prev) => {
+      const next = new Map(prev);
+      const current = next.get(item.transaction.id);
+      if (current === undefined || !current.accepted) {
+        next.set(item.transaction.id, {
+          accepted: true,
+          categoryId: item.suggested_category.id,
+        });
+      } else {
+        next.set(item.transaction.id, {
+          accepted: false,
+          categoryId: item.suggested_category.id,
+        });
+      }
+      return next;
+    });
+  }, []);
 
   const setAllOnPage = useCallback(
     (accepted: boolean) => {
@@ -164,7 +166,10 @@ export function Recategorise(): JSX.Element | null {
     const updates: RecategoriseUpdate[] = [];
     decisions.forEach((decision, transactionId) => {
       if (decision.accepted) {
-        updates.push({ transaction: transactionId, category: decision.categoryId });
+        updates.push({
+          transaction: transactionId,
+          category: decision.categoryId,
+        });
       }
     });
 
@@ -281,7 +286,9 @@ export function Recategorise(): JSX.Element | null {
           <Button
             variant="dark"
             onClick={handlePreview}
-            disabled={selectedModelId === null || !fromDate || !toDate || previewLoading}
+            disabled={
+              selectedModelId === null || !fromDate || !toDate || previewLoading
+            }
           >
             Preview Changes
           </Button>
@@ -337,7 +344,9 @@ export function Recategorise(): JSX.Element | null {
                   return (
                     <tr
                       key={item.transaction.id}
-                      ref={(el) => { rowRefs.current[index] = el; }}
+                      ref={(el) => {
+                        rowRefs.current[index] = el;
+                      }}
                       className={rowClassName(item, index)}
                       onClick={() => toggleDecision(item)}
                       onKeyDown={(event) => {
@@ -388,19 +397,30 @@ export function Recategorise(): JSX.Element | null {
                         </span>
                       </td>
                       <td>
-                        <Badge bg={scoreBadgeVariant(item.suggested_category.score)}>
+                        <Badge
+                          bg={scoreBadgeVariant(item.suggested_category.score)}
+                        >
                           {item.suggested_category.score}%
                         </Badge>
                       </td>
                       <td className="text-center">
                         {decision === undefined && (
-                          <FontAwesomeIcon icon={faMinus} className="text-muted" />
+                          <FontAwesomeIcon
+                            icon={faMinus}
+                            className="text-muted"
+                          />
                         )}
                         {decision?.accepted === true && (
-                          <FontAwesomeIcon icon={faCheck} className="text-success" />
+                          <FontAwesomeIcon
+                            icon={faCheck}
+                            className="text-success"
+                          />
                         )}
                         {decision?.accepted === false && (
-                          <FontAwesomeIcon icon={faXmark} className="text-danger" />
+                          <FontAwesomeIcon
+                            icon={faXmark}
+                            className="text-danger"
+                          />
                         )}
                       </td>
                     </tr>
@@ -412,10 +432,9 @@ export function Recategorise(): JSX.Element | null {
 
           {/* Keyboard legend */}
           <p className="text-muted small mb-2">
-            <kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate &middot;{" "}
-            <kbd>Space</kbd> Toggle &middot;{" "}
-            <kbd>A</kbd> Accept All &middot;{" "}
-            <kbd>N</kbd> Reject All
+            <kbd>&uarr;</kbd>
+            <kbd>&darr;</kbd> Navigate &middot; <kbd>Space</kbd> Toggle &middot;{" "}
+            <kbd>A</kbd> Accept All &middot; <kbd>N</kbd> Reject All
           </p>
 
           {/* Pagination */}

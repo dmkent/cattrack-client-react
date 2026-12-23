@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { Button, ButtonGroup, Col, Container, Row } from "react-bootstrap";
 
 import {
@@ -46,9 +46,7 @@ export function SpendProgress(): JSX.Element | null {
             {progress && <h2>{progress.period.label}</h2>}
             <ButtonGroup className="mb-3">
               <Button
-                variant={
-                  groupBy === "category" ? "primary" : "outline-primary"
-                }
+                variant={groupBy === "category" ? "primary" : "outline-primary"}
                 onClick={() => setGroupBy("category")}
               >
                 By Category

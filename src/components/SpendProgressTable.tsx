@@ -3,7 +3,7 @@ import {
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Fragment, useState } from "react";
+import { JSX, Fragment, useState } from "react";
 import { ProgressBar, Table } from "react-bootstrap";
 import { FormattedNumber } from "react-intl";
 

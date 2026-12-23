@@ -1,3 +1,4 @@
+import { JSX } from "react";
 import { Accordion, Button, Col, Form, Row, Spinner } from "react-bootstrap";
 import { SubmitHandler, useForm } from "react-hook-form";
 
@@ -188,8 +189,8 @@ export function CrossValidationForm({
           <Form.Label>Random seed (optional)</Form.Label>
           <Form.Control type="number" {...register("random_seed")} />
           <Form.Text className="text-muted">
-            Fixes the train/validation split so a run can be reproduced
-            exactly. Leave blank for a random split.
+            Fixes the train/validation split so a run can be reproduced exactly.
+            Leave blank for a random split.
           </Form.Text>
         </Form.Group>
       </Row>
@@ -311,11 +312,7 @@ export function CrossValidationForm({
                       common terms.
                     </Form.Text>
                   </Form.Group>
-                  <Form.Group
-                    as={Col}
-                    sm={4}
-                    controlId="min_category_samples"
-                  >
+                  <Form.Group as={Col} sm={4} controlId="min_category_samples">
                     <Form.Label>Min samples per category</Form.Label>
                     <Form.Control
                       type="number"

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { JSX, useEffect } from "react";
 import { IntlProvider } from "react-intl";
 import {
   BrowserRouter as Router,

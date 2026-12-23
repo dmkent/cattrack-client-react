@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import {
   Accordion,
   Button,
@@ -163,9 +163,7 @@ export function CrossValidationResults({
                 <tr>
                   <td>Overall accuracy</td>
                   <td>{formatPercent(result.overall_accuracy)}</td>
-                  <td>
-                    {formatPercent(comparison.baseline.overall_accuracy)}
-                  </td>
+                  <td>{formatPercent(comparison.baseline.overall_accuracy)}</td>
                   <td className={deltaClass(comparison.delta.overall_accuracy)}>
                     {formatDelta(comparison.delta.overall_accuracy)}
                   </td>
@@ -268,7 +266,10 @@ export function CrossValidationResults({
               </Table>
               {totalFailedPages > 1 && (
                 <div className="d-flex align-items-center gap-2">
-                  <Pagination className="mb-0" aria-label="Failed predictions pagination">
+                  <Pagination
+                    className="mb-0"
+                    aria-label="Failed predictions pagination"
+                  >
                     <Pagination.Prev
                       disabled={failedPage === 0}
                       onClick={() => setFailedPage(failedPage - 1)}

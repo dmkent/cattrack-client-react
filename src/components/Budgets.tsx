@@ -1,6 +1,6 @@
 import { faPencil, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useMemo, useState } from "react";
+import { JSX, useMemo, useState } from "react";
 import { Alert, Button, ButtonGroup, Form, Table } from "react-bootstrap";
 import { FormattedNumber } from "react-intl";
 
@@ -148,9 +148,7 @@ export function Budgets(): JSX.Element | null {
   };
 
   const handleDelete = async (budget: Budget) => {
-    const confirmed = window.confirm(
-      `Delete budget "${budget.pretty_name}"?`,
-    );
+    const confirmed = window.confirm(`Delete budget "${budget.pretty_name}"?`);
     if (!confirmed) return;
     setPageError(null);
     try {
@@ -177,11 +175,7 @@ export function Budgets(): JSX.Element | null {
         </Button>
       </h2>
       {pageError && (
-        <Alert
-          variant="danger"
-          dismissible
-          onClose={() => setPageError(null)}
-        >
+        <Alert variant="danger" dismissible onClose={() => setPageError(null)}>
           {pageError}
         </Alert>
       )}

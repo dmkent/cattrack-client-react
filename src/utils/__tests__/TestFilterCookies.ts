@@ -15,6 +15,12 @@ import {
 // Mock js-cookie
 vi.mock("js-cookie");
 
+// Cookies.get is overloaded and vi.mocked() picks the no-argument signature, so
+// select the single-cookie one explicitly.
+const mockCookieGet = vi.mocked<(name: string) => string | undefined>(
+  Cookies.get,
+);
+
 describe("filterCookies", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -71,7 +77,7 @@ describe("filterCookies", () => {
         description: "test",
       };
 
-      vi.mocked(Cookies.get).mockReturnValue(JSON.stringify(filters));
+      mockCookieGet.mockReturnValue(JSON.stringify(filters));
 
       const result = loadFiltersFromCookie();
 
@@ -80,7 +86,7 @@ describe("filterCookies", () => {
     });
 
     it("should return null when cookie does not exist", () => {
-      vi.mocked(Cookies.get).mockReturnValue(undefined);
+      mockCookieGet.mockReturnValue(undefined);
 
       const result = loadFiltersFromCookie();
 
@@ -88,7 +94,7 @@ describe("filterCookies", () => {
     });
 
     it("should return null when cookie is malformed", () => {
-      vi.mocked(Cookies.get).mockReturnValue("invalid json");
+      mockCookieGet.mockReturnValue("invalid json");
 
       const result = loadFiltersFromCookie();
 
@@ -107,7 +113,7 @@ describe("filterCookies", () => {
         description: null,
       };
 
-      vi.mocked(Cookies.get).mockReturnValue(JSON.stringify(filters));
+      mockCookieGet.mockReturnValue(JSON.stringify(filters));
 
       const result = loadPeriodFiltersFromCookie();
 
@@ -118,7 +124,7 @@ describe("filterCookies", () => {
     });
 
     it("should return null when cookie is missing", () => {
-      vi.mocked(Cookies.get).mockReturnValue(undefined);
+      mockCookieGet.mockReturnValue(undefined);
 
       const result = loadPeriodFiltersFromCookie();
 
@@ -141,7 +147,7 @@ describe("filterCookies", () => {
         to_date: "2024-02-29",
       };
 
-      vi.mocked(Cookies.get).mockReturnValue(JSON.stringify(existingFilters));
+      mockCookieGet.mockReturnValue(JSON.stringify(existingFilters));
 
       savePeriodFiltersToCookie(newPeriodFilters);
 
@@ -163,7 +169,7 @@ describe("filterCookies", () => {
         to_date: "2024-02-29",
       };
 
-      vi.mocked(Cookies.get).mockReturnValue(undefined);
+      mockCookieGet.mockReturnValue(undefined);
 
       savePeriodFiltersToCookie(newPeriodFilters);
 

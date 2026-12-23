@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { Container, Col, Row, ButtonGroup, Button } from "react-bootstrap";
 
 import {

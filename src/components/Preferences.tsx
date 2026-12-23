@@ -1,7 +1,6 @@
-import { useState } from "react";
-import { Alert, Button } from "react-bootstrap";
-
 import { useQueryClient } from "@tanstack/react-query";
+import { JSX, useState } from "react";
+import { Alert, Button } from "react-bootstrap";
 
 import {
   CrossValidateRequest,
@@ -40,9 +39,7 @@ export function Preferences(): JSX.Element {
       await setDefaultModel(savedModel.id);
       await queryClient.invalidateQueries({ queryKey: ["userSettings"] });
       setSavedModel(null);
-      setSuccessMessage(
-        `Model "${savedModel.name}" is now the default.`,
-      );
+      setSuccessMessage(`Model "${savedModel.name}" is now the default.`);
     } catch (e: unknown) {
       setError((e as Error).message);
     }
