@@ -7,5 +7,24 @@ export default tseslint.config(
   eslint.configs.recommended,
   tseslint.configs.recommended,
   reactPlugin.configs.flat["jsx-runtime"],
-  globalIgnores(["./dist/**"]),
+  {
+    // Replaced at build time by `define` in vite.config.ts
+    files: ["src/config/*.js"],
+    languageOptions: {
+      globals: { VERSION: "readonly", BASENAME: "readonly" },
+    },
+  },
+  {
+    // Vitest setup file: runs in Node with a jsdom environment
+    files: ["utils/*.js"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        global: "readonly",
+        HTMLCanvasElement: "readonly",
+        process: "readonly",
+      },
+    },
+  },
+  globalIgnores(["./dist/**", "./coverage/**"]),
 );
