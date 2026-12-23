@@ -37,12 +37,14 @@ function setup() {
   vi.spyOn(usePeriods, "usePeriods").mockReturnValue({
     isLoading: false,
     data: mockPeriods,
-  } as any);
+  } as unknown as ReturnType<typeof usePeriods.usePeriods>);
 
   vi.spyOn(useTransactionSummary, "useTransactionSummaries").mockReturnValue({
     isLoading: false,
     data: mockSummary,
-  } as any);
+  } as unknown as ReturnType<
+    typeof useTransactionSummary.useTransactionSummaries
+  >);
 
   render(
     <QueryClientProvider client={queryClient}>

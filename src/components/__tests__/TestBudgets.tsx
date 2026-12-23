@@ -167,7 +167,6 @@ describe("Budgets", () => {
   });
 
   test("manual date inputs narrow the results", async () => {
-    const user = userEvent.setup();
     renderBudgets();
 
     await waitFor(() => {
@@ -194,7 +193,6 @@ describe("Budgets", () => {
   });
 
   test("shows friendly message when no budgets match filter", async () => {
-    const user = userEvent.setup();
     renderBudgets();
 
     await waitFor(() => {

@@ -6,6 +6,16 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    # Held back until the lint plugins support newer versions:
+    # typescript-eslint needs typescript <6.1, eslint-plugin-react needs
+    # eslint <10. Remove these once their peer ranges allow it.
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      - dependency-name: "eslint"
+        versions: [">=10.0.0"]
+      - dependency-name: "@eslint/js"
+        versions: [">=10.0.0"]
     # A dependency joins the first group it matches, so order matters:
     # react must come before the dev-dependency catch-all so @types/react*
     # move together with react itself.
