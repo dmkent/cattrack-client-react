@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import { screen, waitFor, fireEvent, act } from "@testing-library/react";
 import AxiosMockAdapter from "axios-mock-adapter";
 import { expect, test } from "vitest";
@@ -22,15 +22,17 @@ async function setup(accounts: Account[]): Promise<void> {
 }
 
 test("should render self and subcomponents", async () => {
-  await setup([{ id: "0", name: "acct1", balance: null }]);
+  await setup([
+    { id: "0", name: "acct1", balance: null, last_transaction: null },
+  ]);
 
   expect(screen.getAllByRole("row").length).toBe(1);
 });
 
 test("should call selectAccount when row clicked", async () => {
   await setup([
-    { id: "0", name: "acct1", balance: null },
-    { id: "1", name: "acct2", balance: null },
+    { id: "0", name: "acct1", balance: null, last_transaction: null },
+    { id: "1", name: "acct2", balance: null, last_transaction: null },
   ]);
 
   // Click a row
@@ -39,7 +41,9 @@ test("should call selectAccount when row clicked", async () => {
 });
 
 test("should call show popover with form when add button clicked", async () => {
-  await setup([{ id: "0", name: "acct1", balance: null }]);
+  await setup([
+    { id: "0", name: "acct1", balance: null, last_transaction: null },
+  ]);
 
   // Click a row
   await act(async () => fireEvent.click(screen.getByRole("button")));

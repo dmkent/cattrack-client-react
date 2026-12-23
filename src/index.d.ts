@@ -5,6 +5,6 @@ interface CONFIG {
 }
 
 declare module "ctrack_config" {
-  declare const CONFIG: CONFIG;
+  const CONFIG: CONFIG;
   export default CONFIG;
 }

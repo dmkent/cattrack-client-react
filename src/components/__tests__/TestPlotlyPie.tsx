@@ -18,12 +18,22 @@ function setup(summary: CategorySummary[]) {
 
 test("plotyDataForSummary should determine totals, values", () => {
   const summary: CategorySummary[] = [
-    { category_id: "1", category_name: "A", total: -3.5 },
-    { category_id: "2", category_name: "B", total: -2.1 },
-    { category_id: "3", category_name: "C", total: -0.4 },
-    { category_id: "4", category_name: "D", total: 0.4 },
-    { category_id: "5", category_name: "E", total: -0.001 },
-    { category_id: "6", category_name: "F", total: -0.001 },
+    { category_id: "1", category_name: "A", subcategory: "Other", total: -3.5 },
+    { category_id: "2", category_name: "B", subcategory: "Other", total: -2.1 },
+    { category_id: "3", category_name: "C", subcategory: "Other", total: -0.4 },
+    { category_id: "4", category_name: "D", subcategory: "Other", total: 0.4 },
+    {
+      category_id: "5",
+      category_name: "E",
+      subcategory: "Other",
+      total: -0.001,
+    },
+    {
+      category_id: "6",
+      category_name: "F",
+      subcategory: "Other",
+      total: -0.001,
+    },
   ];
   const res = plotlyDataFromSummary(summary) as Plotly.PlotData;
   expect(res.values).toEqual([3.5, 2.1, 0.4, 0.002]);

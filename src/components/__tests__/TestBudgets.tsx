@@ -64,7 +64,7 @@ afterEach(() => {
 function renderBudgets(options?: {
   onPost?: (body: unknown) => [number, unknown];
   onPut?: (id: string, body: unknown) => [number, unknown];
-  onDelete?: (id: string) => [number, unknown];
+  onDelete?: (id: string) => [number, unknown?];
 }) {
   return renderWithProviders(<Budgets />, undefined, (mock) => {
     mock.onGet("/api/budget/").reply(200, existingBudgets);
@@ -103,9 +103,9 @@ describe("Budgets", () => {
     expect(
       screen.getByRole("button", { name: "Edit budget Utilities" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getAllByText(`${currentYear}-01-01`).length,
-    ).toBeGreaterThan(0);
+    expect(screen.getAllByText(`${currentYear}-01-01`).length).toBeGreaterThan(
+      0,
+    );
   });
 
   test("filters out budgets outside the current year by default", async () => {

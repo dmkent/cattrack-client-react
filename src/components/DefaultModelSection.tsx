@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { JSX, useState } from "react";
 import { Alert, Form } from "react-bootstrap";
 
 import { useCategorisorList } from "../hooks/useCategorisorList";
@@ -46,7 +46,9 @@ export function DefaultModelSection(): JSX.Element | null {
       await updateDefaultModel(newId);
       const modelName = models?.find((m) => m.id === newId)?.name;
       setSuccessMessage(
-        newId ? `Default model set to "${modelName}".` : "Default model cleared.",
+        newId
+          ? `Default model set to "${modelName}".`
+          : "Default model cleared.",
       );
     } catch (e: unknown) {
       setError((e as Error).message);

@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // Suppress JSDOM AggregateError messages from network requests
 const originalConsoleError = console.error;

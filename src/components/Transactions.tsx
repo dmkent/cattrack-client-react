@@ -1,7 +1,7 @@
 import { faTags } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState, useRef, useEffect } from "react";
+import { JSX, useState, useRef, useEffect } from "react";
 import {
   Button,
   Tooltip,

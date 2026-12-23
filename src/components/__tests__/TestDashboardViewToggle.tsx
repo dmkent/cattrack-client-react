@@ -1,14 +1,14 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { IntlProvider } from "react-intl";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { expect, test, vi } from "vitest";
 
-import { Dashboard } from "../Dashboard";
+import { Period } from "../../data/Period";
+import { CategorySummary } from "../../data/Transaction";
 import * as usePeriods from "../../hooks/usePeriods";
 import * as useTransactionSummary from "../../hooks/useTransactionSummary";
-import { CategorySummary } from "../../data/Transaction";
-import { Period } from "../../data/Period";
+import { Dashboard } from "../Dashboard";
 
 function setup() {
   const queryClient = new QueryClient({
@@ -30,8 +30,18 @@ function setup() {
   ];
 
   const mockSummary: CategorySummary[] = [
-    { category_id: "1", category_name: "Groceries", total: -100 },
-    { category_id: "2", category_name: "Transport", total: -50 },
+    {
+      category_id: "1",
+      category_name: "Groceries",
+      subcategory: "Other",
+      total: -100,
+    },
+    {
+      category_id: "2",
+      category_name: "Transport",
+      subcategory: "Other",
+      total: -50,
+    },
   ];
 
   vi.spyOn(usePeriods, "usePeriods").mockReturnValue({
